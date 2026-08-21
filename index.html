@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>TypoBet — Beta</title>
+<style>
+:root{--bg:#050505;--card:#111113;--card2:#171719;--line:#29292d;--muted:#9b9ba3;--text:#f5f5f7;--red:#ff1822;--red2:#b8000a;--gold:#ffd21a;--purple:#8c21ff;--green:#25d56b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;min-height:100vh;padding-bottom:90px}
+.top{padding:18px 18px 8px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.balance{background:#151517;border-radius:18px;padding:10px 14px;width:max-content}.balance b{color:var(--gold);font-size:18px}.balance small{display:block;color:#ddd;margin-top:2px}
+.logo{text-align:center;font-weight:800;font-size:30px;letter-spacing:-1px}.logo span{background:linear-gradient(90deg,#ffb400,#b020ff);-webkit-background-clip:text;color:transparent}.logo small{display:block;font-size:19px;color:#eee;line-height:20px}.logo small i{color:#a728ff;font-style:normal}
+.icons{justify-self:end;display:flex;gap:10px}.icon{width:48px;height:48px;border:1px solid #333;border-radius:50%;background:#090909;color:white;font-size:22px;position:relative}.badge{position:absolute;right:-2px;top:-2px;background:#e50914;border-radius:20px;font-size:11px;padding:3px 6px}
+.tabs{display:flex;gap:34px;padding:12px 22px 0;border-bottom:1px solid var(--line);overflow:auto}.tabs button{background:none;border:0;color:#aaa;padding:12px 0 16px;font-weight:700;white-space:nowrap}.tabs .active{color:white;border-bottom:3px solid var(--red)}
+.sports{display:flex;gap:18px;padding:20px 18px 10px;overflow:auto}.sport{min-width:78px;text-align:center;background:none;border:0;color:#eee}.sport .ball{width:58px;height:58px;border-radius:50%;margin:auto auto 7px;display:grid;place-items:center;background:linear-gradient(#e60010,#7d0008);font-size:27px}.sport.active .ball{box-shadow:0 0 0 3px #ff333b}.filters{display:flex;gap:10px;padding:8px 18px 18px;overflow:auto}.pill{border:1px solid #333;background:#090909;color:#eee;border-radius:24px;padding:10px 15px;white-space:nowrap}.pill.active{background:var(--red);border-color:var(--red);font-weight:700}
+.section{padding:0 18px;margin:18px 0}.section h2{font-size:21px;margin:0 0 12px}.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:5px}.match{background:linear-gradient(145deg,#161618,#0e0e10);border:1px solid #1e1e22;border-radius:15px;padding:14px;min-width:215px;scroll-snap-align:start;box-shadow:0 6px 20px #0008}.match-head{display:flex;justify-content:space-between;color:#aaa;font-size:12px}.star{border:0;background:none;color:#aaa;font-size:21px}.teams{margin:14px 0;font-weight:700;line-height:1.65}.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.odd{border:1px solid #333;background:#101012;border-radius:10px;padding:8px 3px;color:white}.odd b{display:block;font-size:13px}.odd span{color:#fff;font-weight:800}.market-row{display:flex;gap:8px;margin-top:10px}.mini{flex:1;background:#1b1b1f;border:1px solid #333;color:#ddd;border-radius:9px;padding:8px;font-size:12px}.livebox{background:linear-gradient(145deg,#151516,#0b0b0c);border:1px solid #222;border-radius:16px;padding:26px;text-align:center;min-height:150px;display:grid;place-items:center}.livebox .radio{font-size:48px}.league{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid #242426;background:#101012}.league:first-child{border-radius:16px 16px 0 0}.league:last-child{border-radius:0 0 16px 16px}.league-wrap{border-radius:16px;overflow:hidden;border:1px solid #202023}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(1100px,100%);background:#080808ee;backdrop-filter:blur(12px);border-top:1px solid #28282b;display:grid;grid-template-columns:repeat(5,1fr);padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:20}.bottom button{background:none;border:0;color:#bbb;font-size:12px}.bottom .sel{color:var(--red)}.bottom .bi{display:block;font-size:22px;margin-bottom:3px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:50}.modal.open{display:flex}.sheet{width:100%;max-height:92vh;overflow:auto;background:#101012;border-radius:24px 24px 0 0;padding:20px}.close{float:right;background:#222;border:0;color:#fff;border-radius:50%;width:38px;height:38px}.sheet h2{margin-top:4px}.detail-tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.detail-tabs button{border:1px solid #333;background:#0b0b0c;color:#ddd;border-radius:20px;padding:9px 13px;white-space:nowrap}.detail-tabs .active{background:var(--red);border-color:var(--red)}.market{margin:10px 0}.market h3{font-size:14px;color:#aaa;margin:14px 0 8px}.market-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.pick{border:1px solid #303035;background:#17171a;color:#fff;border-radius:11px;padding:12px;text-align:left}.pick span{display:block;color:var(--gold);font-weight:800;margin-top:4px}
+.row{display:flex;gap:10px}.row>*{flex:1}.primary{background:linear-gradient(90deg,#ed0010,#8e0aff);border:0;color:#fff;border-radius:12px;padding:13px;font-weight:800}.secondary{background:#202024;border:1px solid #333;color:#fff;border-radius:12px;padding:13px}
+.coupon{position:fixed;right:18px;bottom:90px;z-index:15;background:linear-gradient(90deg,#ee0010,#8c13ff);border:0;color:white;border-radius:30px;padding:12px 17px;font-weight:800;box-shadow:0 8px 25px #0009}
+.empty{color:#aaa;text-align:center;padding:40px 15px}.admin{display:none}.admin.show{display:block}.admin input,.admin select{width:100%;background:#18181b;color:#fff;border:1px solid #333;border-radius:10px;padding:12px;margin:5px 0 10px}.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.notice{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#17171a;border:1px solid #3a3a3d;border-radius:14px;padding:12px 16px;z-index:100;display:none}.notice.show{display:block}
+@media(max-width:600px){.top{grid-template-columns:1fr auto}.logo{grid-column:1/-1;grid-row:1;order:-1}.balance{grid-column:1}.icons{grid-column:2}.admin-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="balance"><b id="balance">5000.00 TP</b><small>Saldo główne</small></div>
+  <div class="logo"><span>TB</span><small>Typo<i>Bet</i></small></div>
+  <div class="icons"><button class="icon" onclick="showNotice('Brak nowych powiadomień')">♧</button><button class="icon" onclick="openSearch()">⌕</button></div>
+</header>
+
+<nav class="tabs">
+  <button class="active" onclick="setTop(this,'Oferta')">Oferta</button>
+  <button onclick="setTop(this,'Na żywo')">Na żywo</button>
+  <button onclick="setTop(this,'Popularne')">Popularne</button>
+  <button onclick="setTop(this,'Ulubione')">Ulubione</button>
+</nav>
+
+<section class="sports" id="sports"></section>
+<section class="filters" id="filters"></section>
+<div id="main"></div>
+</div>
+
+<button class="coupon" onclick="openCoupon()">🎫 Kupon <span id="couponCount">0</span></button>
+<nav class="bottom">
+ <button class="sel" onclick="homeNav(this)"><span class="bi">⌂</span>Home</button>
+ <button onclick="showLive()"><span class="bi">◉</span>Na żywo</button>
+ <button onclick="scrollToSports()"><span class="bi">⚽</span>Sport</button>
+ <button onclick="openCoupon()"><span class="bi">▤</span>Kupony</button>
+ <button onclick="openAdmin()"><span class="bi">⚙</span>Gry</button>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="notice" id="notice"></div>
+
+<script>
+const sports = [
+ {id:'football',name:'Piłka nożna',icon:'⚽'},
+ {id:'tennis',name:'Tenis',icon:'🎾'},
+ {id:'basketball',name:'Koszykówka',icon:'🏀'},
+ {id:'mma',name:'MMA',icon:'🥊'},
+ {id:'volleyball',name:'Siatkówka',icon:'🏐'},
+ {id:'more',name:'Więcej',icon:'•••'}
+];
+const leagues=['Wszystkie','Popularne','🇵🇱 Polska','🇬🇧 Anglia','🇪🇸 Hiszpania','🇩🇪 Niemcy'];
+let events = JSON.parse(localStorage.getItem('tb_events')||'null') || [
+ {id:1,sport:'football',league:'PKO BP Ekstraklasa',date:'Dziś, 20:30',home:'Legia Warszawa',away:'Lech Poznań',odds:{'1':'2.05','X':'3.30','2':'3.60'},live:false},
+ {id:2,sport:'football',league:'Premier League',date:'Dziś, 21:00',home:'Manchester City',away:'Arsenal',odds:{'1':'1.78','X':'4.20','2':'4.50'},live:false},
+ {id:3,sport:'football',league:'La Liga',date:'Dziś, 21:30',home:'Real Madryt',away:'Barcelona',odds:{'1':'1.73','X':'4.10','2':'4.80'},live:false},
+ {id:4,sport:'football',league:'Bundesliga',date:'Dziś, 20:30',home:'Bayern Monachium',away:'Dortmund',odds:{'1':'1.66','X':'4.00','2':'5.20'},live:false},
+ {id:5,sport:'basketball',league:'EuroLeague',date:'Dziś, 20:45',home:'Real Madryt',away:'Fenerbahçe',odds:{'1':'1.55','2':'2.40'},live:false}
+];
+let selectedSport='all', selectedLeague='Wszystkie', coupon=JSON.parse(localStorage.getItem('tb_coupon')||'[]'), balance=parseFloat(localStorage.getItem('tb_balance')||'5000');
+function save(){localStorage.setItem('tb_events',JSON.stringify(events));localStorage.setItem('tb_coupon',JSON.stringify(coupon));localStorage.setItem('tb_balance',balance);render()}
+function renderSports(){document.getElementById('sports').innerHTML=sports.map(s=>`<button class="sport ${selectedSport===s.id?'active':''}" onclick="chooseSport('${s.id}')"><div class="ball">${s.icon}</div>${s.name}</button>`).join('')}
+function renderFilters(){document.getElementById('filters').innerHTML=leagues.map(x=>`<button class="pill ${selectedLeague===x?'active':''}" onclick="chooseLeague('${x}')">${x}</button>`).join('')}
+function eventCard(e){return `<article class="match" onclick="openEvent(${e.id})"><div class="match-head"><span>${e.league}</span><button class="star" onclick="event.stopPropagation();toggleFav(${e.id})">☆</button></div><div style="color:#aaa;font-size:12px;margin-top:5px">${e.live?'🔴 LIVE':'🕒 '+e.date}</div><div class="teams">${e.home}<br>${e.away}</div><div class="odds">${Object.entries(e.odds).map(([k,v])=>`<button class="odd" onclick="event.stopPropagation();addPick(${e.id},'${k}','${v}')"><b>${k}</b><span>${v}</span></button>`).join('')}</div><div class="market-row"><button class="mini" onclick="event.stopPropagation();openEvent(${e.id})">+${e.sport==='football'?'+127':'+18'} rynków</button></div></article>`}
+function render(){renderSports();renderFilters();document.getElementById('balance').textContent=balance.toFixed(2)+' TP';document.getElementById('couponCount').textContent=coupon.length;
+ let filtered=events.filter(e=>(selectedSport==='all'||e.sport===selectedSport)&&(selectedLeague==='Wszystkie'||selectedLeague==='Popularne'||e.league.includes(selectedLeague.replace(/^🇵🇱 |🇬🇧 |🇪🇸 |🇩🇪 /,''))));
+ let live=filtered.filter(e=>e.live); let top=filtered.slice(0,5);
+ document.getElementById('main').innerHTML=`
+ <section class="section"><h2>🔥 Najlepsze dzisiaj</h2><div class="cards">${top.map(eventCard).join('')||'<div class="empty">Brak wydarzeń</div>'}</div></section>
+ <section class="section"><h2>⚡ Szybkie typy</h2><div class="filters" style="padding:0"><button class="pill" onclick="showNotice('Wybierz mecz, aby otworzyć szczegółowe rynki')">1 / X / 2</button><button class="pill" onclick="showNotice('Wejdź w szczegóły meczu → Gole')">Over / Under</button><button class="pill" onclick="showNotice('Wejdź w szczegóły meczu → Handicap')">Handicap</button><button class="pill" onclick="showNotice('Wejdź w szczegóły meczu → Różne')">Różne</button></div></section>
+ <section class="section"><h2>🔴 Najlepsze Live</h2>${live.length?`<div class="cards">${live.map(eventCard).join('')}</div>`:`<div class="livebox"><div><div class="radio">◉</div><div>Sprawdź najlepsze wydarzenia<br>na żywo!</div></div></div>`}</section>
+ <section class="section"><h2>🏆 Popularne rozgrywki</h2><div class="league-wrap">${['PKO BP Ekstraklasa','Premier League','La Liga','Serie A','Bundesliga'].map((x,i)=>`<div class="league" onclick="chooseLeague('${x.includes('Ekstraklasa')?'PKO BP Ekstraklasa':x}')"><span>${['🇵🇱','🇬🇧','🇪🇸','🇮🇹','🇩🇪'][i]} &nbsp;${x}</span><span>${events.filter(e=>e.league===x).length||[132,87,96,88,73][i]} ›</span></div>`).join('')}</div></section>
+ <section class="section"><h2>📅 Dzisiaj</h2><div class="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));overflow:visible">${filtered.map(eventCard).join('')||'<div class="empty">Brak wydarzeń</div>'}</div></section>`;
+}
+function chooseSport(s){selectedSport=s==='more'?'all':s;render()}
+function chooseLeague(l){selectedLeague=l;render()}
+function setTop(btn,label){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(label==='Na żywo')showLive();else if(label==='Ulubione')showNotice('Zakładka Ulubione — przygotowana do podpięcia Twojej listy');else if(label==='Popularne')chooseLeague('Popularne')}
+function showLive(){let l=events.filter(e=>e.live);openModal(`<button class="close" onclick="closeModal()">×</button><h2>🔴 Na żywo</h2>${l.length?l.map(eventCard).join(''):'<div class="empty">Brak wydarzeń LIVE.</div>'}`)}
+function openEvent(id){let e=events.find(x=>x.id===id);if(!e)return;let tabs=e.sport==='football'?['Popularne','Handicap','Gole','Połowy','Różne']:e.sport==='basketball'?['Popularne','Handicap','Punkty','Kwarty','Różne']:e.sport==='volleyball'?['Popularne','Handicap','Sety','Punkty','Różne']:e.sport==='tennis'?['Popularne','Handicap','Sety','Gemy','Różne']:['Popularne','Zwycięzca','Metoda','Rundy','Różne'];
+ let markets = `<div class="market"><h3>1 / X / 2</h3><div class="market-grid">${Object.entries(e.odds).map(([k,v])=>`<button class="pick" onclick="addPick(${e.id},'${k}','${v}')">${k}<span>${v}</span></button>`).join('')}</div></div>`;
+ if(e.sport==='football') markets+=`<div class="market"><h3>Gole</h3><div class="market-grid">${[['Over 1.5','1.55'],['Under 1.5','2.25'],['BTTS — Tak','1.72'],['BTTS — Nie','2.05']].map(x=>`<button class="pick" onclick="addPick(${e.id},'${x[0]}','${x[1]}')">${x[0]}<span>${x[1]}</span></button>`).join('')}</div></div><div class="market"><h3>Łamak</h3><div class="market-grid"><button class="pick" onclick="addPick(${e.id},'1/2','2.80')">1 / 2<span>2.80</span></button><button class="pick" onclick="addPick(${e.id},'2/1','3.10')">2 / 1<span>3.10</span></button></div></div>`;
+ else markets+=`<div class="market"><h3>Popularne</h3><div class="market-grid"><button class="pick" onclick="addPick(${e.id},'Over','1.85')">Over<span>1.85</span></button><button class="pick" onclick="addPick(${e.id},'Under','1.85')">Under<span>1.85</span></button></div></div>`;
+ openModal(`<button class="close" onclick="closeModal()">×</button><div style="color:#aaa">${e.league} · ${e.live?'🔴 LIVE':e.date}</div><h2>${e.home} — ${e.away}</h2><div class="detail-tabs">${tabs.map((t,i)=>`<button class="${i===0?'active':''}" onclick="showNotice('${t}: rynki gotowe do podpięcia')">${t}</button>`).join('')}</div>${markets}<button class="primary" style="width:100%;margin-top:15px" onclick="openCoupon()">🎫 Otwórz kupon</button>`);
+}
+function addPick(id,selection,odd){let e=events.find(x=>x.id===id);coupon.push({eventId:id,event:e.home+' — '+e.away,selection,odd:parseFloat(odd)});localStorage.setItem('tb_coupon',JSON.stringify(coupon));showNotice(`Dodano: ${selection} @ ${odd}`);updateCoupon()}
+function updateCoupon(){document.getElementById('couponCount').textContent=coupon.length}
+function openCoupon(){let total=coupon.reduce((a,x)=>a*x.odd,1);openModal(`<button class="close" onclick="closeModal()">×</button><h2>🎫 Twój kupon</h2>${coupon.length?coupon.map((x,i)=>`<div class="league" style="border:1px solid #222;border-radius:10px;margin:7px 0"><div><b>${x.event}</b><br><span style="color:#aaa">${x.selection}</span></div><b style="color:var(--gold)">${x.odd.toFixed(2)}</b></div>`).join('')+`<div class="row" style="margin-top:15px"><input id="stake" type="number" min="2" max="${balance}" value="2" style="background:#18181b;border:1px solid #333;color:#fff;border-radius:10px;padding:12px"><button class="primary" onclick="placeBet(${total})">POSTAW · AKO ${total.toFixed(2)}</button></div>`:'<div class="empty">Kupon jest pusty.<br>Wybierz kurs, aby go tutaj dodać.</div>'}`)}
+function placeBet(total){let st=parseFloat(document.getElementById('stake').value);if(!st||st<2||st>balance)return showNotice('Stawka: minimum 2 TP, maksimum całe saldo');balance-=st;let win=st*total;localStorage.setItem('tb_balance',balance);coupon=[];localStorage.setItem('tb_coupon','[]');closeModal();showNotice(`Kupon postawiony • potencjalna wygrana ${win.toFixed(2)} TP`);render()}
+function openAdmin(){openModal(`<button class="close" onclick="closeModal()">×</button><h2>⚙️ Panel admina</h2><div class="admin show"><label>4-cyfrowy PIN</label><input id="pin" inputmode="numeric" maxlength="4" placeholder="••••"><button class="primary" style="width:100%" onclick="verifyPin()">WEJDŹ DO PANELU</button><div id="adminPanel"></div></div>`)}
+function verifyPin(){let p=document.getElementById('pin').value;if(p!=='2026')return showNotice('Nieprawidłowy PIN (demo Bety)');document.getElementById('adminPanel').innerHTML=`<hr style="border-color:#29292d"><h3>➕ Dodaj wydarzenie</h3><div class="admin-grid"><input id="ahome" placeholder="Gospodarz"><input id="aaway" placeholder="Goście"><input id="aleague" placeholder="Liga"><input id="adate" placeholder="Dziś, 20:45"><select id="asport">${sports.slice(0,5).map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select><input id="a1" placeholder="Kurs 1 / A"><input id="ax" placeholder="Kurs X (piłka)"><input id="a2" placeholder="Kurs 2 / B"></div><div class="row"><button class="secondary" onclick="previewEvent()">👁️ Podgląd jako gracz</button><button class="primary" onclick="addEvent()">🚀 Opublikuj</button></div><hr style="border-color:#29292d"><button class="secondary" style="width:100%" onclick="showNotice('Tryb testowy: w tej becie dane zapisują się lokalnie')">🧪 Tryb testowy</button>`}
+function previewEvent(){showNotice('Podgląd: wydarzenie nie zostało opublikowane')}
+function addEvent(){let home=ahome.value.trim(),away=aaway.value.trim();if(!home||!away)return showNotice('Wpisz gospodarza i gości');let odds={};if(a1.value)odds['1']=a1.value;if(ax.value)odds['X']=ax.value;if(a2.value)odds['2']=a2.value;events.unshift({id:Date.now(),sport:asport.value,league:aleague.value||'Wydarzenie',date:adate.value||'Dziś',home,away,odds,live:false});save();closeModal();showNotice('Wydarzenie opublikowane');}
+function toggleFav(id){showNotice('Dodano/usunięto z ulubionych (demo)')}
+function openSearch(){let q=prompt('Szukaj drużyny, zawodnika lub ligi:');if(!q)return;let found=events.filter(e=>(e.home+' '+e.away+' '+e.league).toLowerCase().includes(q.toLowerCase()));openModal(`<button class="close" onclick="closeModal()">×</button><h2>🔎 Wyniki: ${q}</h2>${found.map(eventCard).join('')||'<div class="empty">Brak wyników.</div>'}`)}
+function openModal(content){document.getElementById('sheet').innerHTML=content;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function showNotice(t){let n=document.getElementById('notice');n.textContent=t;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),1800)}
+function scrollToSports(){document.getElementById('sports').scrollIntoView({behavior:'smooth'})}
+function homeNav(btn){location.hash='home';render()}
+render();
+</script>
+</body>
+</html>
